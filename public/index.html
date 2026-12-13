@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blackjack</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- NOME -->
+        <section id="paginaNome" class="pagina ativa">
+            <h1>BLACKJACK</h1>
+            <p>Jogue 21 com seus amigos.</p>
+
+            <form id="formNome">
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" maxlength="20" placeholder="Digite seu nome" required>
+
+                <button type="submit">Continuar</button>
+            </form>
+        </section>
+
+        <!-- MENU -->
+        <section id="paginaMenu" class="pagina">
+            <h1>Olá, <span id="nomeJogador"></span>!</h1>
+            <p>O que deseja fazer?</p>
+
+            <button id="botaoCriar">Criar sala</button>
+            <button id="botaoEntrar">Entrar em sala</button>
+
+            <button id="botaoVoltar" class="secundario">
+                Trocar nome
+            </button>
+        </section>
+
+        <!-- CRIAR SALA -->
+        <section id="paginaCriar" class="pagina">
+            <h1>Criar sala</h1>
+
+            <form id="formCriar">
+                <label for="senhaCriar">Escolha uma senha</label>
+
+                <input type="password" id="senhaCriar" minlength="4" maxlength="100" placeholder="Senha da sala"
+                    required>
+
+                <button type="submit">Criar sala</button>
+            </form>
+
+            <button class="secundario voltarMenu">Voltar</button>
+        </section>
+
+        <!-- ENTRAR EM SALA -->
+        <section id="paginaEntrar" class="pagina">
+            <h1>Entrar em sala</h1>
+
+            <form id="formEntrar">
+                <label for="idSala">ID da sala</label>
+
+                <input type="number" id="idSala" min="1" placeholder="Digite o ID" required>
+
+                <label for="senhaEntrar">Senha da sala</label>
+
+                <input type="password" id="senhaEntrar" placeholder="Digite a senha" required>
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <button class="secundario voltarMenu">Voltar</button>
+        </section>
+
+        <!-- SALA DE ESPERA -->
+        <section id="paginaSala" class="pagina">
+
+            <h1>Sala de espera</h1>
+
+            <p>Compartilhe o ID com seus amigos:</p>
+
+            <div class="informacaoSala">
+                <p>ID da sala</p>
+                <strong id="idSalaCriada"></strong>
+
+                <p>Você entrou como</p>
+                <strong id="jogadorSala"></strong>
+            </div>
+
+            <div class="listaJogadores">
+                <h2>Jogadores na sala</h2>
+
+                <ul id="listaJogadores">
+                    <li>Aguardando jogadores...</li>
+                </ul>
+            </div>
+
+            <p id="informacaoLideranca">
+                Aguardando jogadores...
+            </p>
+
+            <button id="botaoCopiar">Copiar ID</button>
+
+            <button id="botaoIniciar">
+                Iniciar partida
+            </button>
+
+            <button class="secundario voltarMenu">
+                Voltar ao menu
+            </button>
+
+        </section>
+
+        <!-- MESA DE BLACKJACK -->
+        <section id="paginaJogo" class="pagina">
+
+            <h1>Mesa de Blackjack</h1>
+
+            <p>
+                Partida: <strong id="idSalaJogo"></strong>
+            </p>
+
+            <div class="mesa">
+
+                <!-- DEALER -->
+                <div class="dealer">
+                    <h2>DEALER</h2>
+
+                    <div class="cartasMesa" id="cartasDealer">
+                    </div>
+
+                    <p id="pontuacaoDealer"></p>
+                </div>
+
+                <!-- JOGADORES -->
+                <div class="assentos" id="assentosJogadores">
+                </div>
+
+            </div>
+
+            <!-- CONTROLES -->
+            <div class="controlesJogo">
+
+                <p id="estadoPartida">
+                    Preparando a partida...
+                </p>
+                <p id="temporizadorTurno"></p>
+
+                <div id="botoesJogo">
+
+                    <button id="botaoComprar">
+                        Comprar carta
+                    </button>
+
+                    <button id="botaoParar" class="secundario">
+                        Parar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TELA DE VITÓRIA / RESULTADO -->
+        <section id="paginaResultado" class="pagina">
+
+            <div class="painelResultado">
+
+                <h1 id="tituloResultado">FIM DE JOGO</h1>
+
+                <h2 id="mensagemVencedor"></h2>
+
+                <div id="listaResultados"></div>
+
+                <button id="botaoJogarNovamente">
+                    Jogar novamente
+                </button>
+
+                <button id="botaoVoltarSala" class="secundario">
+                    Voltar para a sala
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAGENS -->
+        <p id="mensagem" role="alert"></p>
+
+    </main>
+
+</body>
+
+</html>
